@@ -1,0 +1,28 @@
+[project]
+name = "delivery-demo"
+version = "1.0.0"
+description = "Minimal HTTP service + release tooling for a safe delivery workflow"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "deploy"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = [
+  "S104",  # binding 0.0.0.0 is intended inside a container
+  "S310",  # urllib on fixed http://127.0.0.1 URLs
+  "S603",  # subprocess with argument lists, no shell
+  "S607",  # docker/podman/git resolved from PATH by design
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "release", "verify"]

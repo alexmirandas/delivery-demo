@@ -1,0 +1,32 @@
+# Single-service local "environment".
+#   IMAGE_REF         immutable image reference, e.g. delivery-demo:1.0.0-3f2a9c1d4e5b
+#   RUNTIME_ENV_FILE  snapshot of the release's runtime config (.releases/<env>/configs/...)
+#   HOST_PORT         host port to publish (default 8080)
+# Used with Docker. With Podman, deploy/release.py runs the same settings through
+# `podman run`: change podman_run_cmd() there whenever you change this file.
+services:
+  api:
+    image: ${IMAGE_REF:?IMAGE_REF must be set - use deploy/release.py}
+    env_file:
+      - ${RUNTIME_ENV_FILE:?RUNTIME_ENV_FILE must be set - use deploy/release.py}
+    environment:
+      # Secrets come from the operator's shell / CI secret store at deploy time,
+      # never from the repository or the image. Empty is allowed for the demo.
+      AI_PROVIDER_API_KEY: ${AI_PROVIDER_API_KEY:-}
+    ports:
+      - "${HOST_PORT:-8080}:8080"
+    restart: unless-stopped
+    # Least privilege for a stateless HTTP service.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
