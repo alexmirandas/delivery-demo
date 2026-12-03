@@ -1,0 +1,100 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: this pipeline only reads the repo and uploads artifacts.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  checks:
+    name: lint + unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Unit tests (service + verifier + rollback selection)
+        run: pytest -q
+      - name: Shell syntax
+        run: bash -n scripts/demo.sh
+
+  delivery:
+    name: build, deploy, bad release, rollback
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build immutable image for this commit
+        id: build
+        run: |
+          VERSION="$(cat VERSION)"
+          IMAGE_REF="$(python3 deploy/release.py build --version "$VERSION" | tail -n1)"
+          echo "image_ref=$IMAGE_REF" >> "$GITHUB_OUTPUT"
+          docker image inspect "$IMAGE_REF" --format '{{json .Config.Labels}}' | python3 -m json.tool
+
+      - name: Image has no secrets in history/env
+        run: |
+          IMAGE_REF="${{ steps.build.outputs.image_ref }}"
+          if docker history --no-trunc "$IMAGE_REF" | grep -Eiq '(api_key|secret|password|token)='; then
+            echo "::error::secret-looking value found in image history"; exit 1
+          fi
+          docker image inspect "$IMAGE_REF" --format '{{range .Config.Env}}{{println .}}{{end}}'
+
+      - name: Vulnerability scan (CRITICAL/HIGH with fixes available)
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: ${{ steps.build.outputs.image_ref }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      # The same script engineers run locally. It asserts every exit code:
+      # A -> 0, bad B -> 1 with automatic rollback, verify -> 0, manual rollback -> 0.
+      - name: Delivery demo (deploy A, bad B, detect, rollback, verify)
+        run: ./scripts/demo.sh
+
+      - name: Deployment state on failure
+        if: failure()
+        run: |
+          python3 deploy/release.py status --env demo || true
+          python3 deploy/release.py history --env demo || true
+          python3 deploy/release.py logs --env demo --tail 200 || true
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: delivery-evidence-${{ github.sha }}
+          path: |
+            evidence/
+            .releases/demo/history.jsonl
+            .releases/demo/state.json
+          retention-days: 14
