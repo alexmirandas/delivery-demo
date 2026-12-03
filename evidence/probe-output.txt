@@ -1,9 +1,9 @@
-[probe 21:09:20.366] version=1.0.0    /work=200  /health/ready=200
-[probe 21:09:21.871] version=-        /work=conn-err  /health/ready=conn-err
-[probe 21:09:22.606] version=1.1.0    /work=200  /health/ready=503
-[probe 21:09:42.892] version=-        /work=conn-err  /health/ready=conn-err
-[probe 21:09:43.872] version=1.0.0    /work=200  /health/ready=503
-[probe 21:09:45.873] version=1.0.0    /work=200  /health/ready=200
-[probe summary] samples=108 over 27.0s
-[probe summary] hard_down (client errors):           2x, longest 1.0s, total 1.8s
-[probe summary] served by a NOT-ready release:       2x, longest 20.3s, total 22.3s
+[probe 21:59:14.583] version=1.0.0    /work=200  /health/ready=200
+[probe 21:59:15.832] version=-        /work=conn-err  /health/ready=conn-err
+[probe 21:59:16.582] version=1.1.0    /work=200  /health/ready=503
+[probe 21:59:37.098] version=-        /work=conn-err  /health/ready=conn-err
+[probe 21:59:37.854] version=1.0.0    /work=200  /health/ready=503
+[probe 21:59:39.854] version=1.0.0    /work=200  /health/ready=200
+[probe summary] samples=106 over 26.5s
+[probe summary] hard_down (client errors):           2x, longest 0.8s, total 1.5s
+[probe summary] served by a NOT-ready release:       2x, longest 20.5s, total 22.5s

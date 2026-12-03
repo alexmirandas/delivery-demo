@@ -1,13 +1,272 @@
-Demo started 2026-12-03T03:58:03Z on xps-ussenterprise-fedora; git 1597853d4fb3
+Demo started 2026-12-03T03:59:09Z on xps-ussenterprise-fedora; git 0206bdb8eed2
 
 
 ########## 0. Reset environment 'demo' ##########
 $ python3 deploy/release.py destroy
-[release 21:58:03] environment 'demo' destroyed (containers and local release state removed; images kept)
+[release 21:59:09] environment 'demo' destroyed (containers and local release state removed; images kept)
 
 
 ########## 1. Build immutable images for A and B ##########
 $ python3 deploy/release.py build --version 1.0.0 && python3 deploy/release.py build --version 1.1.0
-ERROR: uncommitted changes in app/ or Dockerfile: the image would not match any commit.
-  commit first, or pass --allow-dirty for a throwaway build (tag gets a -dirty suffix).
->>> build 1.0.0 failed - aborting demo
+[release 21:59:10] building delivery-demo:1.0.0-0206bdb8eed2 from commit 0206bdb8eed2
+STEP 1/13: FROM docker.io/library/python:3.12-slim
+STEP 2/13: ARG APP_VERSION=0.0.0-dev
+STEP 3/13: ARG GIT_SHA=unknown
+STEP 4/13: ARG BUILD_DATE=unknown
+STEP 5/13: ARG SOURCE_URL=unknown
+STEP 6/13: LABEL org.opencontainers.image.title="delivery-demo"       org.opencontainers.image.version="${APP_VERSION}"       org.opencontainers.image.revision="${GIT_SHA}"       org.opencontainers.image.created="${BUILD_DATE}"       org.opencontainers.image.source="${SOURCE_URL}"
+STEP 7/13: ENV PYTHONUNBUFFERED=1     PYTHONDONTWRITEBYTECODE=1     APP_VERSION=${APP_VERSION}     GIT_SHA=${GIT_SHA}     BUILD_DATE=${BUILD_DATE}     PORT=8080
+STEP 8/13: WORKDIR /app
+STEP 9/13: COPY --chown=10001:10001 app/ /app/app/
+STEP 10/13: USER 10001:10001
+STEP 11/13: EXPOSE 8080
+STEP 12/13: HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/live', timeout=2)"]
+STEP 13/13: CMD ["python", "-m", "app.server"]
+COMMIT delivery-demo:1.0.0-0206bdb8eed2
+Getting image source signatures
+Copying blob sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698
+Copying blob sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857
+Copying blob sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6
+Copying blob sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8
+Copying blob sha256:684c89ceccc6a9cec382f55ec3fcaf1fc82a911d42f692ae67ac55d061db43ec
+Copying config sha256:00d14759038d3b20930dc1c882ff2386917b732940d465aa0f5a140186f17970
+Writing manifest to image destination
+--> 00d14759038d
+Successfully tagged localhost/delivery-demo:1.0.0-0206bdb8eed2
+00d14759038d3b20930dc1c882ff2386917b732940d465aa0f5a140186f17970
+[release 21:59:10] built delivery-demo:1.0.0-0206bdb8eed2 -> 00d14759038d3b20930dc1c882ff2386917b732940d465aa0f5a140186f17970
+delivery-demo:1.0.0-0206bdb8eed2
+[release 21:59:10] building delivery-demo:1.1.0-0206bdb8eed2 from commit 0206bdb8eed2
+STEP 1/13: FROM docker.io/library/python:3.12-slim
+STEP 2/13: ARG APP_VERSION=0.0.0-dev
+STEP 3/13: ARG GIT_SHA=unknown
+STEP 4/13: ARG BUILD_DATE=unknown
+STEP 5/13: ARG SOURCE_URL=unknown
+STEP 6/13: LABEL org.opencontainers.image.title="delivery-demo"       org.opencontainers.image.version="${APP_VERSION}"       org.opencontainers.image.revision="${GIT_SHA}"       org.opencontainers.image.created="${BUILD_DATE}"       org.opencontainers.image.source="${SOURCE_URL}"
+STEP 7/13: ENV PYTHONUNBUFFERED=1     PYTHONDONTWRITEBYTECODE=1     APP_VERSION=${APP_VERSION}     GIT_SHA=${GIT_SHA}     BUILD_DATE=${BUILD_DATE}     PORT=8080
+STEP 8/13: WORKDIR /app
+STEP 9/13: COPY --chown=10001:10001 app/ /app/app/
+STEP 10/13: USER 10001:10001
+STEP 11/13: EXPOSE 8080
+STEP 12/13: HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/live', timeout=2)"]
+STEP 13/13: CMD ["python", "-m", "app.server"]
+COMMIT delivery-demo:1.1.0-0206bdb8eed2
+Getting image source signatures
+Copying blob sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698
+Copying blob sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857
+Copying blob sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6
+Copying blob sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8
+Copying blob sha256:f34553cf256e7ea58e64787f705d716db43bee09729974700f21cabf92dd0981
+Copying config sha256:2e7b90a1cee7c0864b3fe3c9aecc0c6a1376ef2c9ffcf63eedc576c95b444326
+Writing manifest to image destination
+--> 2e7b90a1cee7
+Successfully tagged localhost/delivery-demo:1.1.0-0206bdb8eed2
+2e7b90a1cee7c0864b3fe3c9aecc0c6a1376ef2c9ffcf63eedc576c95b444326
+[release 21:59:11] built delivery-demo:1.1.0-0206bdb8eed2 -> 2e7b90a1cee7c0864b3fe3c9aecc0c6a1376ef2c9ffcf63eedc576c95b444326
+delivery-demo:1.1.0-0206bdb8eed2
+localhost/delivery-demo:1.1.0-0206bdb8eed2  2e7b90a1cee7  Less than a second ago
+localhost/delivery-demo:1.0.0-0206bdb8eed2  00d14759038d  1 second ago
+
+
+########## 2. Deploy version A (1.0.0) with a good config ##########
+$ python3 deploy/release.py deploy --version 1.0.0 --config config/local.env
+
+============================================================
+  DEPLOY 1.0.0 (0206bdb8eed2) -> env 'demo'
+============================================================
+[release 21:59:11] image:    localhost/delivery-demo:1.0.0-0206bdb8eed2  (00d14759038d3b20930)
+[release 21:59:11] config:   config/local.env (sha256 032ce97fe509)
+[release 21:59:11] previous: none (first deploy)
+[release 21:59:11] starting localhost/delivery-demo:1.0.0-0206bdb8eed2 with config .releases/demo/configs/20261203T035911Z-1.0.0.env
+c42003d054d5437c82415e115610296c2dba275d4bb436b5ee44ce4968382c5e
+[release 21:59:12] container started in 0.3s - that is NOT success yet; verifying (timeout 20s)
+  [PASS] container         c42003d054d5 running image 00d14759038d3b20930
+  [PASS] readiness         HTTP 200 after 2.3s (5 attempts)
+  [PASS] version           1.0.0 @ 0206bdb8eed2
+  [PASS] functional /work  HTTP 200 in 2ms
+
+==============================================================
+  DEPLOYMENT SUCCEEDED: 1.0.0 is verified and serving (2.7s)
+==============================================================
+>>> OK: deploy 1.0.0 exited 0 (expected 0)
+
+
+########## 3. Deploy version B (1.1.0) whose readiness fails -> detect, report, auto-rollback ##########
+$ python3 deploy/release.py deploy --version 1.1.0 --config config/release-b-broken.env
+
+============================================================
+  DEPLOY 1.1.0 (0206bdb8eed2) -> env 'demo'
+============================================================
+[release 21:59:15] image:    localhost/delivery-demo:1.1.0-0206bdb8eed2  (2e7b90a1cee7c0864b3)
+[release 21:59:15] config:   config/release-b-broken.env (sha256 03619d078c32)
+[release 21:59:15] previous: 1.0.0 [healthy]
+[release 21:59:15] starting localhost/delivery-demo:1.1.0-0206bdb8eed2 with config .releases/demo/configs/20261203T035915Z-1.1.0.env
+aa401b9b024bd665dd0850d47cd74fab086ac5913a6780c9d0e2fc1fce4ca3b8
+[release 21:59:16] container started in 0.7s - that is NOT success yet; verifying (timeout 20s)
+  [PASS] container         aa401b9b024b running image 2e7b90a1cee7c0864b3
+  [FAIL] readiness         not ready within 20s timeout (36 attempts); last response: HTTP 503 {"status": "not_ready", "reason": "READINESS_FAIL is enabled"}
+  [PASS] version           1.1.0 @ 0206bdb8eed2
+  [PASS] functional /work  HTTP 200 in 1ms
+[release 21:59:36] VERIFICATION FAILED for 1.1.0 after 21.2s
+
+--- log summary for container aa401b9b024b (203 lines, repeats grouped) ---
+  03:59:16.562                   1x  INFO     v1.1.0  starting  {"readiness_fail": true, "startup_delay_seconds": 2.0, "ai_provider_key_configured": false, "port": 8080}
+  03:59:16.562                   1x  WARNING  v1.1.0  READINESS_FAIL is enabled: /health/ready will return 503
+  03:59:16.580 .. 03:59:36.893   83x  INFO     v1.1.0  request  GET /work -> 200
+  03:59:16.581 .. 03:59:36.848  117x  WARNING  v1.1.0  probe failed  GET /health/ready -> 503  reason='READINESS_FAIL is enabled'
+  03:59:36.891                   1x  INFO     v1.1.0  request  GET /version -> 200
+--- raw logs: python3 deploy/release.py logs --env demo --tail 100 ---
+
+
+============================================================
+  ROLLBACK -> 1.0.0 (0206bdb8eed2)
+============================================================
+[release 21:59:36] reason: deploy of 1.1.0 failed verification
+[release 21:59:37] starting localhost/delivery-demo:1.0.0-0206bdb8eed2 with config .releases/demo/configs/20261203T035911Z-1.0.0.env
+ee4870526ad7d405339017f087d2c073ebc562df99179432bf157e7c433f3d18
+[release 21:59:37] container started in 0.6s - that is NOT success yet; verifying (timeout 20s)
+  [PASS] container         ee4870526ad7 running image 00d14759038d3b20930
+  [PASS] readiness         HTTP 200 after 2.3s (5 attempts)
+  [PASS] version           1.0.0 @ 0206bdb8eed2
+  [PASS] functional /work  HTTP 200 in 2ms
+[release 21:59:39] rollback verified: 1.0.0 is ready and serving requests (2.9s)
+
+===================================================================================
+  DEPLOYMENT FAILED: 1.1.0 rejected. Service restored to 1.0.0 (verified). exit 1
+===================================================================================
+>>> OK: deploy 1.1.0 (bad release must fail even though rollback succeeds) exited 1 (expected 1)
+
+
+########## 4. What exactly are we running now? ##########
+$ python3 deploy/release.py status
+Environment        demo  (compose project delivery-demo-demo)
+Recorded release   1.0.0  git 0206bdb8eed2  status=HEALTHY
+  image            localhost/delivery-demo:1.0.0-0206bdb8eed2  00d14759038d3b20930
+  config           .releases/demo/configs/20261203T035911Z-1.0.0.env  sha256 032ce97fe509
+  deployed_at      2026-12-03T03:59:11+00:00
+Container          delivery-demo-demo-api-1 (ee4870526ad7)  running  restarts=0  docker-health=starting
+  image labels     version=1.0.0  revision=0206bdb8eed2  matches record: yes
+  started_at       2026-12-02T21:59:37.548052331-06:00
+Live /version      {"version": "1.0.0", "git_sha": "0206bdb8eed2c6e50914641d8ad744ffc2baa8d1", "build_date": "2026-12-03T03:59:10+00:00", "environment": "local"}
+Live /health/ready {"http": 200, "body": {"status": "ready", "reason": "ready"}}
+Known-good         1.0.0 (0206bdb8eed2, 20261203T035911Z-1.0.0)
+>>> OK: live version is 1.0.0
+
+
+########## 5. Independently verify the restored release and make a functional request ##########
+$ python3 deploy/release.py verify && curl -i /work
+[release 21:59:41] verifying env 'demo': expecting 1.0.0 (0206bdb8eed2)
+  [PASS] container         ee4870526ad7 running image 00d14759038d3b20930
+  [PASS] readiness         HTTP 200 after 0.0s (1 attempts)
+  [PASS] version           1.0.0 @ 0206bdb8eed2
+  [PASS] functional /work  HTTP 200 in 1ms
+[release 21:59:41] VERIFY OK
+>>> OK: verify after rollback exited 0 (expected 0)
+HTTP/1.0 200 OK
+Server: delivery-demo 
+Date: Thu, 03 Dec 2026 03:59:41 GMT
+Content-Type: application/json
+Content-Length: 64
+X-App-Version: 1.0.0
+Cache-Control: no-store
+
+{"status": "ok", "result": "work completed", "version": "1.0.0"}
+>>> OK: curl /work exited 0 (expected 0)
+
+
+########## 6. Client-side view of the failed deploy + rollback (probe) ##########
+$ cat evidence/probe-output.txt
+[probe 21:59:14.583] version=1.0.0    /work=200  /health/ready=200
+[probe 21:59:15.832] version=-        /work=conn-err  /health/ready=conn-err
+[probe 21:59:16.582] version=1.1.0    /work=200  /health/ready=503
+[probe 21:59:37.098] version=-        /work=conn-err  /health/ready=conn-err
+[probe 21:59:37.854] version=1.0.0    /work=200  /health/ready=503
+[probe 21:59:39.854] version=1.0.0    /work=200  /health/ready=200
+[probe summary] samples=106 over 26.5s
+[probe summary] hard_down (client errors):           2x, longest 0.8s, total 1.5s
+[probe summary] served by a NOT-ready release:       2x, longest 20.5s, total 22.5s
+
+
+########## 7. Manual recovery path: deploy B with --no-rollback, then explicit rollback ##########
+$ python3 deploy/release.py deploy --version 1.1.0 --config config/release-b-broken.env --no-rollback --timeout 8; python3 deploy/release.py rollback
+
+============================================================
+  DEPLOY 1.1.0 (0206bdb8eed2) -> env 'demo'
+============================================================
+[release 21:59:41] image:    localhost/delivery-demo:1.1.0-0206bdb8eed2  (2e7b90a1cee7c0864b3)
+[release 21:59:41] config:   config/release-b-broken.env (sha256 03619d078c32)
+[release 21:59:41] previous: 1.0.0 [healthy]
+[release 21:59:41] starting localhost/delivery-demo:1.1.0-0206bdb8eed2 with config .releases/demo/configs/20261203T035941Z-1.1.0.env
+b88c6aaf7906afe5e25c0bda52663d21635ae88e5dd5e4740a120cc3d4a79588
+[release 21:59:42] container started in 0.9s - that is NOT success yet; verifying (timeout 8s)
+  [PASS] container         b88c6aaf7906 running image 2e7b90a1cee7c0864b3
+  [FAIL] readiness         not ready within 8s timeout (15 attempts); last response: HTTP 503 {"status": "not_ready", "reason": "READINESS_FAIL is enabled"}
+  [PASS] version           1.1.0 @ 0206bdb8eed2
+  [PASS] functional /work  HTTP 200 in 2ms
+[release 21:59:50] VERIFICATION FAILED for 1.1.0 after 9.2s
+
+--- log summary for container b88c6aaf7906 (18 lines, repeats grouped) ---
+  03:59:42.675                   1x  INFO     v1.1.0  starting  {"readiness_fail": true, "startup_delay_seconds": 2.0, "ai_provider_key_configured": false, "port": 8080}
+  03:59:42.675                   1x  WARNING  v1.1.0  READINESS_FAIL is enabled: /health/ready will return 503
+  03:59:43.071 .. 03:59:50.724   14x  WARNING  v1.1.0  probe failed  GET /health/ready -> 503  reason='READINESS_FAIL is enabled'
+  03:59:50.806                   1x  INFO     v1.1.0  request  GET /version -> 200
+  03:59:50.808                   1x  INFO     v1.1.0  request  GET /work -> 200
+--- raw logs: python3 deploy/release.py logs --env demo --tail 100 ---
+
+
+====================================================================================
+  DEPLOYMENT FAILED: 1.1.0 (--no-rollback: environment left on the FAILED release)
+====================================================================================
+[release 21:59:50] to recover: python3 deploy/release.py rollback --env demo
+>>> OK: deploy 1.1.0 --no-rollback exited 1 (expected 1)
+Environment        demo  (compose project delivery-demo-demo)
+Recorded release   1.1.0  git 0206bdb8eed2  status=FAILED
+  image            localhost/delivery-demo:1.1.0-0206bdb8eed2  2e7b90a1cee7c0864b3
+  config           .releases/demo/configs/20261203T035941Z-1.1.0.env  sha256 03619d078c32
+  deployed_at      2026-12-03T03:59:41+00:00
+Container          delivery-demo-demo-api-1 (b88c6aaf7906)  running  restarts=0  docker-health=starting
+  image labels     version=1.1.0  revision=0206bdb8eed2  matches record: yes
+  started_at       2026-12-02T21:59:42.415172922-06:00
+Live /version      {"version": "1.1.0", "git_sha": "0206bdb8eed2c6e50914641d8ad744ffc2baa8d1", "build_date": "2026-12-03T03:59:10+00:00", "environment": "local"}
+Live /health/ready {"http": 503, "body": {"status": "not_ready", "reason": "READINESS_FAIL is enabled"}}
+Known-good         1.0.0 (0206bdb8eed2, 20261203T035911Z-1.0.0)
+
+============================================================
+  ROLLBACK -> 1.0.0 (0206bdb8eed2)
+============================================================
+[release 21:59:51] reason: manual rollback from 1.1.0 [failed]
+[release 21:59:51] starting localhost/delivery-demo:1.0.0-0206bdb8eed2 with config .releases/demo/configs/20261203T035911Z-1.0.0.env
+efba676545261958261ca1f12807629a179e77d882f477d79f85cdd7c04ae693
+[release 21:59:51] container started in 0.9s - that is NOT success yet; verifying (timeout 20s)
+  [PASS] container         efba67654526 running image 00d14759038d3b20930
+  [PASS] readiness         HTTP 200 after 2.3s (5 attempts)
+  [PASS] version           1.0.0 @ 0206bdb8eed2
+  [PASS] functional /work  HTTP 200 in 2ms
+[release 21:59:54] rollback verified: 1.0.0 is ready and serving requests (3.2s)
+>>> OK: explicit rollback exited 0 (expected 0)
+
+
+########## 8. Audit trail ##########
+$ python3 deploy/release.py history
+2026-12-03T03:59:11+00:00  deploy_started       {"release": "20261203T035911Z-1.0.0", "version": "1.0.0", "git_sha": "0206bdb8eed2c6e50914641d8ad744ffc2baa8d1", "image": "localhost/delivery-demo:1.0.0-0206bdb8eed2"}
+2026-12-03T03:59:14+00:00  deploy_succeeded     {"release": "20261203T035911Z-1.0.0", "version": "1.0.0", "seconds": 2.7}
+2026-12-03T03:59:15+00:00  deploy_started       {"release": "20261203T035915Z-1.1.0", "version": "1.1.0", "git_sha": "0206bdb8eed2c6e50914641d8ad744ffc2baa8d1", "image": "localhost/delivery-demo:1.1.0-0206bdb8eed2"}
+2026-12-03T03:59:36+00:00  deploy_failed        {"release": "20261203T035915Z-1.1.0", "version": "1.1.0", "failed_checks": ["readiness"], "seconds": 21.2}
+2026-12-03T03:59:37+00:00  rollback_started     {"target": "20261203T035911Z-1.0.0", "version": "1.0.0", "reason": "deploy of 1.1.0 failed verification"}
+2026-12-03T03:59:39+00:00  rollback_succeeded   {"target": "20261203T035911Z-1.0.0", "version": "1.0.0", "seconds": 2.9}
+2026-12-03T03:59:41+00:00  deploy_started       {"release": "20261203T035941Z-1.1.0", "version": "1.1.0", "git_sha": "0206bdb8eed2c6e50914641d8ad744ffc2baa8d1", "image": "localhost/delivery-demo:1.1.0-0206bdb8eed2"}
+2026-12-03T03:59:50+00:00  deploy_failed        {"release": "20261203T035941Z-1.1.0", "version": "1.1.0", "failed_checks": ["readiness"], "seconds": 9.2}
+2026-12-03T03:59:51+00:00  rollback_started     {"target": "20261203T035911Z-1.0.0", "version": "1.0.0", "reason": "manual rollback from 1.1.0 [failed]"}
+2026-12-03T03:59:54+00:00  rollback_succeeded   {"target": "20261203T035911Z-1.0.0", "version": "1.0.0", "seconds": 3.2}
+
+
+########## 9. Application logs (JSON, tagged with version) ##########
+$ python3 deploy/release.py logs --tail 8
+{"ts":"2026-12-03T03:59:52.229+00:00","level":"INFO","msg":"starting","version":"1.0.0","git_sha":"0206bdb8eed2c6e50914641d8ad744ffc2baa8d1","env":"local","host":"efba67654526","port":8080,"build_date":"2026-12-03T03:59:10+00:00","readiness_fail":false,"startup_delay_seconds":2.0,"ai_provider_key_configured":false}
+{"ts":"2026-12-03T03:59:52.588+00:00","level":"WARNING","msg":"probe failed","version":"1.0.0","git_sha":"0206bdb8eed2c6e50914641d8ad744ffc2baa8d1","env":"local","host":"efba67654526","method":"GET","path":"/health/ready","status":503,"duration_ms":0.2,"reason":"warming up (1.6s remaining)"}
+{"ts":"2026-12-03T03:59:53.174+00:00","level":"WARNING","msg":"probe failed","version":"1.0.0","git_sha":"0206bdb8eed2c6e50914641d8ad744ffc2baa8d1","env":"local","host":"efba67654526","method":"GET","path":"/health/ready","status":503,"duration_ms":0.42,"reason":"warming up (1.0s remaining)"}
+{"ts":"2026-12-03T03:59:53.754+00:00","level":"WARNING","msg":"probe failed","version":"1.0.0","git_sha":"0206bdb8eed2c6e50914641d8ad744ffc2baa8d1","env":"local","host":"efba67654526","method":"GET","path":"/health/ready","status":503,"duration_ms":0.41,"reason":"warming up (0.5s remaining)"}
+{"ts":"2026-12-03T03:59:54.331+00:00","level":"INFO","msg":"request","version":"1.0.0","git_sha":"0206bdb8eed2c6e50914641d8ad744ffc2baa8d1","env":"local","host":"efba67654526","method":"GET","path":"/version","status":200,"duration_ms":0.18}
+{"ts":"2026-12-03T03:59:54.333+00:00","level":"INFO","msg":"request","version":"1.0.0","git_sha":"0206bdb8eed2c6e50914641d8ad744ffc2baa8d1","env":"local","host":"efba67654526","method":"GET","path":"/work","status":200,"duration_ms":0.16}
+
+DEMO PASSED: every step behaved as expected. Evidence: evidence/demo-output.txt

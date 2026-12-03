@@ -63,3 +63,10 @@ Exit codes: **0** verified · **1** deploy failed (restored, or left failed with
 `--no-rollback`) · **2** usage/precondition, nothing changed · **3** failed and NOT
 recovered, escalate. Details are in the [runbook](docs/RUNBOOK.md).
 
+
+## AI assistance disclaimer
+
+The scripts `scripts/demo.sh` and `run.sh` were created using Claude (Anthropic). The project
+documentation (this README and the files in `docs/`) was also generated with Claude.
+Podman support (in `deploy/release.py`, `tests/test_release.py`, and related changes to the
+scripts and container files) was also added using Claude.
